@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Карта света — интерактивный физический стенд</title><meta name="description" content="Автономная модель LED-матрицы, фотодатчиков и выравнивания облучённости при сохранении среднего уровня."><style>:root{color-scheme:dark;--bg:#0b111d;--panel:#131e2e;--panel2:#182539;--line:#28374d;--text:#eaf0f8;--muted:#9baac0;--accent:#78e0cc;--orange:#f6b36a;--input:#0e1726;--radius:16px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;font-size:14px;line-height:1.5}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.42;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}h1,h2,h3,p{margin-top:0}h1{font-size:34px;line-height:1.2;letter-spacing:-1px;margin-bottom:6px}h2{font-size:18px;line-height:1.3;letter-spacing:-.2px;margin-bottom:14px}h3{font-size:16px;margin-top:22px;margin-bottom:8px}p{margin-bottom:12px}.topbar{max-width:1600px;margin:auto;padding:30px 30px 22px;display:flex;justify-content:space-between;align-items:center;gap:20px}.identity{display:flex;align-items:center;gap:18px}.identity p{margin:0;color:var(--muted);font-size:14px}.eyebrow,.section-kicker{font-size:10px;letter-spacing:1.6px;font-weight:700;color:var(--accent);margin-bottom:8px}.brandmark{display:grid;grid-template-columns:14px 14px;gap:5px;transform:rotate(-8deg);padding:12px}.brandmark i{width:14px;height:14px;border-radius:4px;background:var(--accent)}.brandmark i:nth-child(2){opacity:.7}.brandmark i:nth-child(3){opacity:.4}.header-actions{display:flex;flex-direction:column;align-items:flex-end;gap:13px}.local-badge{font-size:12px;color:var(--muted)}.local-badge b{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:7px}.buttonrow{display:flex;flex-wrap:wrap;gap:7px}.button{border:1px solid var(--line);color:var(--text);background:#213147;border-radius:9px;padding:9px 13px;transition:background .15s,border-color .15s;line-height:1.25}.button:hover:not(:disabled){background:#2b4059;border-color:#55728f}.button.quiet{background:transparent}.button.primary{background:var(--accent);color:#09261f;border:0;font-weight:750;font-size:16px;padding:14px;width:100%;margin-bottom:8px}.button.primary:hover:not(:disabled){background:#9defdf}.button.small{font-size:12px;padding:8px 10px}.button.tiny{font-size:11px;padding:6px 8px}.fullbutton{width:100%}.disclaimer{max-width:1540px;margin:0 auto 23px;border-left:3px solid #657da1;background:#111c2c;border-radius:0 8px 8px 0;padding:11px 15px;color:#aab8cc;font-size:12px}.disclaimer strong{color:#c5d2e5}.layout{max-width:1600px;margin:0 auto;padding:0 30px 30px;display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px;align-items:start}.sidebar{display:flex;flex-direction:column;gap:16px}.panel{border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);overflow:hidden}.controls{padding:20px}.fields{display:grid;gap:12px;margin-bottom:14px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}label{color:#b8c6d8;font-size:12px;display:block}input[type=number],select{background:var(--input);color:var(--text);border:1px solid #35455c;padding:8px 10px;border-radius:8px;min-width:0;width:100%;margin-top:5px;height:38px}input[type=number]{font-variant-numeric:tabular-nums}select{font-size:12px}input[type=range]{accent-color:var(--accent);width:100%;min-width:0;cursor:pointer}input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px;flex-shrink:0}.hint{color:var(--muted);font-size:11px;line-height:1.5;margin-bottom:12px}.full{margin:12px 0;display:block}.range-pair{display:flex;gap:8px;align-items:center}.range-pair input[type=number]{width:66px;flex-shrink:0}.range-pair span{color:var(--muted);font-size:12px}.range-pair.labelled{flex-wrap:wrap;margin:16px 0}.range-pair.labelled label{width:100%}.range-pair.labelled input{width:calc(100% - 50px)}output{width:38px;color:var(--text);text-align:right;font-size:12px;font-variant-numeric:tabular-nums}.check{display:flex;align-items:center;gap:6px;line-height:1.4}.controls .check{margin-bottom:10px}.smallcopy{font-size:13px;color:#bdcadb}.smallcopy strong{color:var(--text)}summary{cursor:pointer;color:#cdd9e9;font-size:12px;padding:4px 0}details .fields{margin-top:12px}main{min-width:0}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}.metric{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px 17px 14px}.metric>span{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}.metric strong{display:block;font-size:28px;letter-spacing:-.8px;font-variant-numeric:tabular-nums;font-weight:650;line-height:1.2}.metric:first-child strong{color:var(--accent)}.metric:nth-child(4) strong{font-size:22px;line-height:1.52}.metric small{display:block;color:#8498b0;font-size:10px;margin-top:5px}.scene-row{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px;margin-bottom:18px}.panel-head{padding:20px 20px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.panel-head h2{margin-bottom:12px}.panel-head .section-kicker{font-size:9px;margin-bottom:6px}.scene-wrap{position:relative;height:360px;background:radial-gradient(ellipse at 50% 45%,#1b2b40,#101b2a 70%)}#scene{width:100%;height:100%;display:block;touch-action:none}.scene-badge{position:absolute;left:15px;top:12px;color:#92a7c3;border:1px solid #304156;border-radius:7px;background:#101b29cf;padding:5px 8px;font-size:10px;pointer-events:none}.scene-guide{position:absolute;bottom:10px;left:12px;right:12px;text-align:center;color:#8498b1;font-size:10px;pointer-events:none}.scene-foot{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;gap:10px}.scene-foot .hint{margin:0;font-size:10px}.scene-foot .check{font-size:11px}.optimizer{padding:20px}.optimizer h2{font-size:20px;margin-bottom:10px}.optimizer>p{color:var(--muted);font-size:12px;margin-bottom:18px}.target-readout{border-top:1px solid var(--line);margin:16px 0;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}.target-readout span{font-size:11px;color:var(--muted)}.target-readout strong{font-variant-numeric:tabular-nums;font-size:15px}.solver-status{font-size:11px;line-height:1.55;color:var(--muted);margin-top:14px;min-height:34px}.solver-status.warning{color:var(--orange)}.solver-status.success{color:var(--accent)}.comparison{margin-top:15px;border-top:1px solid var(--line);padding-top:12px}.compare-title{font-size:10px;color:var(--muted);margin-bottom:6px}.comparison>div:not(.compare-title){display:flex;justify-content:space-between;gap:8px;font-size:10px;padding:3px 0}.comparison b{font-weight:600;color:#d8e7f4;font-variant-numeric:tabular-nums}.matrix-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}.matrix-panel{padding-bottom:18px}.tag{border:1px solid var(--line);padding:3px 6px;font-size:10px;border-radius:6px;color:var(--muted);white-space:nowrap}.led-grid{display:grid;gap:5px;padding:8px 20px 18px;min-height:218px;align-content:center}.led-cell{min-width:0;border:1px solid #3d5980;border-radius:8px;color:#e6f3ff;aspect-ratio:1.35;position:relative;padding:4px 0;box-shadow:inset 0 0 12px #0002}.led-cell .led-id{font-size:9px;display:block;opacity:.65;line-height:1}.led-cell b{font-size:13px;line-height:1.6;font-weight:650}.led-cell.selected{outline:2px solid var(--accent);outline-offset:1px}.led-cell.off{border-style:dashed;color:#7c8aa0;background:#111924!important}.editor{margin:0 20px 15px;background:#101a2a;border:1px solid var(--line);border-radius:10px;padding:12px}.selected-title{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;margin-bottom:10px}.selected-title .check{font-size:10px}.editor .hint{font-size:10px;margin:9px 0 0}.matrix-panel>.buttonrow{padding:0 20px}.compact-select{width:83px;height:30px;margin:0;padding:3px 8px}.map-wrap{margin:0 15px;height:204px;position:relative}#sensorMap{display:block;width:100%;height:100%;touch-action:manipulation}.color-legend{display:flex;gap:9px;align-items:center;font-size:9px;color:var(--muted);padding:0 22px;margin:5px 0}.color-legend>div{flex:1;height:7px;border-radius:5px;background:linear-gradient(90deg,#233a66,#288d9b,#bce7d2,#f3b775,#d45648)}.color-note{padding:0 22px;font-size:9px!important;margin-bottom:12px}.validation{padding:20px 24px;margin-bottom:18px;display:flex;align-items:center;gap:30px}.validation>div:first-child{flex:1}.validation h2{margin-bottom:7px}.validation p{font-size:12px;color:var(--muted);margin-bottom:0;max-width:660px}.validation-value{min-width:200px;text-align:right;display:flex;flex-direction:column;align-items:flex-end}.validation-value>span:first-child{font-size:10px;color:var(--muted)}.validation-value strong{font-size:24px;margin-top:3px}.validation-value small{font-size:10px;color:var(--muted)}.validation-value .hint{margin:3px 0 0}.theory{padding:17px 24px}.theory summary{font-size:14px;font-weight:650}.theory-body{font-size:13px;color:#bccadb;max-width:1000px}.formula{font-family:Consolas,monospace;line-height:1.7;font-size:13px;background:#0d1725;border-radius:8px;padding:12px 16px;overflow-x:auto;margin:12px 0;color:#b6e9d9}.theory a{color:var(--accent);text-underline-offset:3px}footer{padding:18px 4px 0;font-size:10px;color:#798ea8;max-width:900px}#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#d8ece7;color:#102c24;max-width:90vw;padding:12px 20px;border-radius:10px;font-size:13px;box-shadow:0 5px 35px #0005;z-index:30;display:none}body.busy #optimizeBtn{background:#3c6a64;color:#d5eee8}body.busy .sidebar input,body.busy .sidebar select{pointer-events:none;opacity:.65}[hidden]{display:none!important}@media(min-width:1500px){.scene-wrap{height:390px}.led-grid{min-height:230px}.map-wrap{height:216px}}@media(max-width:1200px){.layout{grid-template-columns:250px minmax(0,1fr);gap:16px;padding:0 20px 25px}.controls{padding:16px}.scene-row{grid-template-columns:minmax(0,1fr) 250px;gap:12px}.optimizer{padding:16px}.panel-head{padding:16px 16px 0}.scene-wrap{height:330px}.metric{padding:13px}.metric strong{font-size:25px}.metric:nth-child(4) strong{font-size:19px}.identity p{font-size:12px}.header-actions .button{font-size:11px}.topbar{padding:23px 20px}.disclaimer{margin:0 20px 20px}.led-grid{padding:8px 14px 16px;gap:4px}.led-cell b{font-size:11px}.editor{margin:0 14px 14px}.scene-guide{font-size:9px}.metric small{font-size:9px}.metrics{gap:9px}.scene-foot{flex-direction:column;align-items:flex-start}.validation{padding:18px}.validation-value{min-width:155px}}
+@media(max-width:1030px){.scene-row{grid-template-columns:1fr}.optimizer{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-items:start}.optimizer .section-kicker,.optimizer h2,.optimizer>p{grid-column:1}.optimizer .full{grid-column:1;margin:0}.optimizer>p{margin-bottom:12px}.optimizer .target-readout{grid-column:1;margin:8px 0}.optimizer #optimizeBtn{grid-column:2;grid-row:1/4;align-self:center}.optimizer #undoBtn{grid-column:2;grid-row:4}.optimizer .solver-status,.optimizer .comparison{grid-column:2}.optimizer .solver-status{grid-row:5/7;margin-top:6px}.optimizer .comparison{grid-row:7/10}.optimizer #targetCustom{grid-column:1}.matrix-row{grid-template-columns:1fr}.matrix-panel .led-grid{min-height:180px}.map-wrap{height:240px}.metrics{grid-template-columns:1fr 1fr}.topbar{align-items:flex-start}.header-actions .local-badge{font-size:10px}.header-actions .buttonrow{justify-content:flex-end}.identity{gap:5px}.brandmark{display:none}.header-actions{max-width:200px}.scene-wrap{height:360px}}
+@media(max-width:720px){.topbar{padding:20px 16px;display:block}.header-actions{max-width:none;flex-direction:row;align-items:center;justify-content:space-between;margin-top:15px}.header-actions .local-badge{display:none}.header-actions .buttonrow{justify-content:flex-start}.disclaimer{margin:0 16px 16px;font-size:10px}.layout{padding:0 16px 25px;display:flex;flex-direction:column;gap:16px}.sidebar{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:12px}.sidebar section:last-child{display:none}.controls{padding:14px}.controls h2{font-size:16px}.controls label{font-size:10px}.fields{gap:8px}.controls .hint{font-size:10px}.controls .section-kicker{font-size:8px;letter-spacing:1px}.controls .range-pair input[type=number]{width:53px}.controls input[type=number],.controls select{padding:6px;font-size:12px}.controls .check{font-size:10px}.controls .full{margin:10px 0}main{width:100%}.metrics{margin-bottom:14px}.scene-wrap{height:330px}.scene-row{gap:14px;margin-bottom:14px}.matrix-row{gap:14px;margin-bottom:14px}.optimizer{display:block;padding:18px}.optimizer>p{margin-bottom:10px}.optimizer .full{margin:12px 0}.optimizer .solver-status{margin-top:12px}.validation{display:block}.validation-value{text-align:left;align-items:flex-start;border-top:1px solid var(--line);margin-top:15px;padding-top:12px}.validation-value strong{font-size:22px}.validation-value .hint{margin-bottom:0}.theory{padding:15px 18px}.matrix-panel .led-grid{min-height:190px}.scene-foot{flex-direction:row;align-items:center}.panel-head .buttonrow{gap:4px}.button.tiny{padding:5px 6px}.scene-panel h2{font-size:16px}.topbar h1{font-size:29px}.eyebrow{font-size:9px}}
+@media(max-width:420px){.sidebar{grid-template-columns:1fr}.controls details{margin-top:8px}.controls input[type=number],.controls select{font-size:14px}.controls label{font-size:12px}.controls .hint{font-size:11px}.controls h2{font-size:18px}.scene-wrap{height:300px}.scene-foot{flex-direction:column}.metric:nth-child(4) strong{font-size:20px}.metric strong{font-size:24px}.metric>span{font-size:10px}.header-actions .button{font-size:11px;padding:7px 10px}.scene-panel .panel-head{display:block}.scene-panel .buttonrow{margin-bottom:8px}}
+
+.mobile-geometry{display:none}@media(max-width:720px){.mobile-geometry{display:block;margin:0 16px 14px;width:calc(100% - 32px);text-align:left;padding:12px 14px}.sidebar{display:none}body.geometry-open .sidebar{display:grid}}
+
+.total-power{padding:10px 20px 0;margin:0;font-size:10px}
+</style></head>
+<body>
+<header class="topbar">
+ <div class="identity"><div class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><div class="eyebrow">ФИЗИЧЕСКАЯ ЛАБОРАТОРИЯ · МОДЕЛЬ 01</div><h1>Карта света</h1><p>Настройте диоды вручную. Затем поручите компьютеру выровнять свет.</p></div></div>
+ <div class="header-actions"><span class="local-badge"><b></b>Работает без интернета</span><div class="buttonrow"><button id="demoBtn" class="button">Исходный пример</button><button id="saveBtn" class="button quiet">Сохранить</button><button id="loadBtn" class="button quiet">Открыть</button><button id="csvBtn" class="button quiet">CSV</button></div></div>
+</header>
+<div class="disclaimer"><strong>Учебная модель, не медицинский прибор.</strong> Значения в Вт/м² рассчитаны для идеальных источников. Это не лечебная доза и не проверка безопасности аппарата.</div>
+<button id="toggleGeometry" class="button mobile-geometry" aria-expanded="false">Размеры матриц, расстояние и форма ▾</button>
+<div class="layout">
+<aside class="sidebar">
+ <section class="panel controls"><div class="section-kicker">01 / ИСТОЧНИКИ</div><h2>Матрица светодиодов</h2>
+  <div class="fields two"><label>Столбцы<input id="nx" type="number" min="1" max="10" step="1" value="6"></label><label>Ряды<input id="ny" type="number" min="1" max="10" step="1" value="4"></label><label>Ширина, см<input id="lw" type="number" min="5" max="120" step="1" value="60"></label><label>Глубина, см<input id="ld" type="number" min="5" max="120" step="1" value="40"></label></div>
+  <p class="hint">Размеры — между крайними диодами. При одном ряде или столбце источники расположены по центру.</p>
+  <div class="fields two"><label>Полуугол пучка, °<input id="angle" type="number" min="10" max="85" step="1" value="60"></label><label>Световая мощность<br>одного LED, мВт<input id="flux" type="number" min="1" max="1000" step="1" value="100"></label></div>
+  <p class="hint">Полуугол — направление, где сила излучения вдвое ниже осевой. 60° — ламбертов источник. Мощность оптическая, не электрическая.</p>
+  <details><summary>Сместить лампу относительно датчиков</summary><div class="fields two"><label>По X, см<input id="ox" type="number" min="-60" max="60" value="0"></label><label>По Y, см<input id="oy" type="number" min="-60" max="60" value="0"></label></div></details>
+ </section>
+ <section class="panel controls"><div class="section-kicker">02 / ПРИЁМНИКИ</div><h2>Матрица фотодатчиков</h2>
+  <div class="fields two"><label>Столбцы<input id="sx" type="number" min="1" max="21" step="1" value="11"></label><label>Ряды<input id="sy" type="number" min="1" max="21" step="1" value="7"></label><label>Ширина, см<input id="sw" type="number" min="5" max="120" step="1" value="60"></label><label>Глубина, см<input id="sd" type="number" min="5" max="120" step="1" value="30"></label></div>
+  <label class="full gap-label">Лампа → базовая плоскость, см<div class="range-pair"><input id="hRange" type="range" min="5" max="100" step=".5" value="25"><input id="h" type="number" min="5" max="100" step=".5" value="25"></div></label>
+  <p class="hint">Расстояние до конкретного датчика = эта высота минус его подъём. Минимальный зазор в модели — 2 см.</p>
+  <label class="full">Форма поверхности<select id="surface"><option value="plane">Плоскость</option><option value="tilt">Наклонная плоскость</option><option value="dome">Купол</option><option value="ridge">Валик</option><option value="body">Условный силуэт тела</option><option value="custom">Ручная форма</option></select></label>
+  <div class="range-pair labelled"><label for="amplitude">Высота формы, см</label><input id="amplitude" type="range" min="0" max="23" step=".5" value="10"><output id="amplitudeOut">10</output></div>
+  <label class="check"><input id="normals" type="checkbox" checked><span>Датчики наклонены по форме поверхности</span></label>
+  <p class="hint">Без галочки все приёмники смотрят строго вверх, даже если стоят на разной высоте.</p>
+  <button id="activateAllBtn" class="button small fullbutton">Использовать все датчики</button>
+ </section>
+ <section class="panel controls"><div class="section-kicker">ПРАВИЛА ЭКСПЕРИМЕНТА</div><p class="smallcopy">Меняйте <strong>один параметр за раз</strong>: высоту, форму или мощность. Сохраняйте таблицы CSV и сравнивайте результаты.</p><p class="hint">Серая точка исключена из оптимизации. Модель не учитывает тени, отражения, рассеяние в тканях и спектр. Подробности — внизу страницы.</p></section>
+</aside>
+<main>
+ <section class="metrics" aria-label="Основные показатели"><div class="metric"><span>Равномерность · min/max</span><strong id="uniform">—</strong><small>100% — одинаковые показания</small></div><div class="metric"><span>Разброс · CV</span><strong id="cv">—</strong><small>меньше — ровнее поле</small></div><div class="metric"><span>Среднее, Вт/м²</span><strong id="mean">—</strong><small id="meanHint">по активным датчикам</small></div><div class="metric"><span>Минимум / максимум</span><strong id="minmax">—</strong><small>Вт/м² · расчётная облучённость</small></div></section>
+ <div class="scene-row">
+ <section class="panel scene-panel"><div class="panel-head"><div><div class="section-kicker">ГЕОМЕТРИЯ</div><h2>Свет в пространстве</h2></div><div class="buttonrow"><button class="button tiny" id="viewIso">Объём</button><button class="button tiny quiet" id="viewTop">Сверху</button><button class="button tiny quiet" id="viewSide">Сбоку</button></div></div>
+  <div class="scene-wrap"><canvas id="scene" aria-label="Трёхмерная сцена светодиодов и датчиков"></canvas><div class="scene-badge" id="sceneBadge">24 LED · 77 датчиков</div><div class="scene-guide">Перетаскивайте — поворот · колесо — масштаб · щелчок — выбор</div></div>
+  <div class="scene-foot"><label class="check"><input id="rays" type="checkbox"><span>Лучи выбранного диода</span></label><span id="gapInfo" class="hint">—</span></div>
+ </section>
+ <section class="panel optimizer"><div class="section-kicker">03 / ОПТИМИЗАЦИЯ</div><h2>Выровнять, не погасить</h2><p>Алгоритм меняет мощности от 0 до 100%, сохраняя заданный средний свет. Суммарная мощность диодов может измениться.</p>
+  <label class="full">Среднее после выравнивания<select id="targetMode"><option value="keep">Сохранить текущее среднее</option><option value="custom">Задать долю от максимума</option></select></label>
+  <div id="targetCustom" hidden><div class="range-pair labelled"><label for="targetFraction">Доля максимального среднего</label><input id="targetFraction" type="range" min="5" max="95" value="50"><output id="targetFractionOut">50%</output></div></div>
+  <div class="target-readout"><span>Целевое среднее</span><strong id="targetReadout">—</strong></div>
+  <button id="optimizeBtn" class="button primary">Выровнять свет</button><button id="undoBtn" class="button fullbutton quiet" disabled>Вернуть мощности «до»</button>
+  <div id="solverStatus" class="solver-status" role="status">Можно сначала изменить любой диод вручную.</div>
+  <div id="comparison" class="comparison" hidden><div class="compare-title">Одна геометрия · до → после</div><div><span>Разброс CV</span><b id="compareCV"></b></div><div><span>Равномерность</span><b id="compareU"></b></div><div><span>Средний свет</span><b id="compareMean"></b></div><div><span>Мощность LED, Вт</span><b id="comparePower"></b></div></div>
+ </section></div>
+ <div class="matrix-row">
+ <section class="panel matrix-panel"><div class="panel-head"><div><div class="section-kicker">РУЧНОЕ УПРАВЛЕНИЕ</div><h2>Мощность каждого диода</h2></div><span class="tag">Вид сверху</span></div><div id="ledGrid" class="led-grid" role="group" aria-label="Выбор светодиода"></div>
+  <div class="editor"><div class="selected-title"><strong id="ledSelected">Диод 1</strong><label class="check"><input id="ledEnabled" type="checkbox" checked><span>Работает</span></label></div><div class="range-pair"><input id="ledPower" type="range" min="0" max="100" step="1" value="50"><input id="ledPowerNum" type="number" min="0" max="100" step="1" value="50"><span>%</span></div><p class="hint">Выберите ячейку, затем измените мощность. Отключённый диод не участвует и в автоматической настройке.</p></div>
+  <div class="buttonrow"><button id="allHalf" class="button small">Все на 50%</button><button id="allFull" class="button small quiet">Все на 100%</button><button id="randomBtn" class="button small quiet">Случайно</button></div><p id="totalPowerNote" class="hint total-power">—</p>
+ </section>
+ <section class="panel matrix-panel"><div class="panel-head"><div><div class="section-kicker">ИЗМЕРИТЕЛЬНАЯ СЕТКА</div><h2>Свет и высота датчиков</h2></div><select id="mapMode" class="compact-select"><option value="light">Свет</option><option value="height">Высота</option></select></div>
+  <div class="map-wrap"><canvas id="sensorMap" aria-label="Интерактивная карта фотодатчиков"></canvas></div><div class="color-legend"><span>Меньше света</span><div></div><span>Больше света</span></div><p id="colorNote" class="hint color-note">Цвет — относительно выбранного среднего, не медицинская оценка.</p>
+  <div class="editor"><div class="selected-title"><strong id="sensorSelected">Датчик 1</strong><label class="check"><input id="sensorActive" type="checkbox" checked><span>Учитывать</span></label></div><label class="full">Подъём над базовой плоскостью<div class="range-pair"><input id="sensorZ" type="range" min="-20" max="23" step=".5" value="0"><input id="sensorZNum" type="number" min="-20" max="23" step=".5" value="0"><span>см</span></div></label><p class="hint" id="sensorDetail">—</p></div>
+ </section></div>
+ <section class="panel validation"><div><div class="section-kicker">ПРОВЕРКА МЕЖДУ УЗЛАМИ</div><h2>Сетка может пропустить пятно</h2><p>Дополнительные расчётные точки между датчиками <strong>не участвуют</strong> в подборе мощностей. Они помогают заметить то, что пропустила редкая сетка.</p></div><div class="validation-value"><span id="denseCount">—</span><strong id="denseUniform">—</strong><small>min/max на более частой сетке</small><span id="denseCV" class="hint"></span></div></section>
+ <section class="panel theory"><details><summary>Как устроены расчёт и оптимизация</summary><div class="theory-body">
+ <h3>Сначала — один светодиод</h3><p>Каждый диод — точечный источник с осью вниз и диаграммой I(θ) = I₀ cosᵐθ. Его вклад в маленький приёмник:</p><div class="formula">Eⱼᵢ = pᵢ · Φₘₐₓ · (m + 1) / (2π) · cosᵐθⱼᵢ · max(0, cosβⱼᵢ) / rⱼᵢ²</div><p>pᵢ — доля мощности; Φₘₐₓ — оптическая мощность при 100%; r — расстояние; θ — угол от оси диода; β — угол между нормалью датчика и направлением на диод. m = −ln 2 / ln(cos θ½).</p>
+ <h3>Затем — все источники</h3><div class="formula">Eⱼ = Σᵢ Aⱼᵢpᵢ, &nbsp; или &nbsp; E = Ap.</div><p>При фиксированной геометрии коэффициенты A не меняются. Если мощность одного диода удвоить, его вклад удвоится. Источники некогерентны, интерференция не моделируется.</p>
+ <h3>Что делает кнопка</h3><div class="formula">min Σⱼ(Eⱼ − T)², &nbsp; 0 ≤ pᵢ ≤ 1, &nbsp; mean(E) = T &gt; 0.</div><p>Это выпуклая квадратичная задача. В файле используется численный метод проекции градиента с ускорением; он не требует сервера, нейросети или SciPy. Ограничение на среднее не позволяет «улучшить» результат выключением лампы. Оптимизируется квадратичный разброс, а не непосредственно отношение min/max. Суммарная оптическая мощность источников не фиксирована: одинаковый средний свет на датчиках может потребовать большего потока от лампы. Это не модель экономии энергии. Прогресс и достижение критерия остановки показываются в интерфейсе.</p>
+ <h3>Что действительно проверяется</h3><p>Все активные точки имеют одинаковый вес: это статистика датчиков, не интеграл по площади изогнутого тела. Если все работающие диоды уже на 100%, сохранить максимум среднего и одновременно перераспределить мощности обычно невозможно. В режиме заданной доли можно исследовать цену выравнивания — уменьшение общего среднего.</p>
+ <h3>Границы модели</h3><p>Поверхность задана высотой z(x,y), а не полноценной анатомией. «Силуэт» — условный фантом. Наклон датчиков вычисляется из формы поверхности. Тени, экранирование частей тела, отражения от стен, инкубатор, нагрев, спектр, глубина проникновения в ткани и биологический эффект не учитываются. При большом перепаде высот отсутствие теней особенно существенно. Указанная мощность — условный вход модели, не измеренная характеристика реальной лампы.</p><p>Дополнительная сетка использует билинейную интерполяцию высот; проверяются только ячейки, у которых все угловые датчики активны. Между всеми расчётными точками остаётся непроверенное пространство. Хорошая карта не подтверждает эффективность лечения или соответствие медицинскому стандарту.</p>
+ <h3>Физические и математические источники</h3><p><a href="https://pubmed.ncbi.nlm.nih.gov/16607994/" target="_blank" rel="noopener">Moreno и соавт., Applied Optics (2006): моделирование LED-массивов</a><br><a href="https://luminusdevices.zendesk.com/hc/en-us/articles/4411289188109-Optical-What-do-the-Radiation-Plots-in-LED-datasheets-mean-and-how-do-I-calculate-Lux" target="_blank" rel="noopener">Luminus: диаграммы направленности светодиодов</a><br><a href="https://internationallight.com/basic-light-measurement-principles-chapter-6-light-measurement-tutorial" target="_blank" rel="noopener">International Light: расстояние и косинус угла падения</a><br><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.lsq_linear.html" target="_blank" rel="noopener">SciPy: линейный метод наименьших квадратов с ограничениями</a> — математический ориентир; реализация в этом файле другая и дополнительно фиксирует среднее.</p>
+ </div></details></section>
+ <footer>Карта света · версия 1.0 · автономный учебный прототип. Данные не отправляются в сеть. «Сохранить» создаёт JSON-сценарий, CSV — таблицу текущих расчётов.</footer>
+</main></div>
+<div id="toast" role="status"></div><input id="fileInput" type="file" accept=".json,application/json" hidden>
+<script>/* Light Field Lab — physical model and bounded, fixed-mean optimization.
+   All distances are in metres; flux is optical radiant power in watts.
+   No external libraries. */
+(function(root){
+'use strict';
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+function axis(n,span){return Array.from({length:n},(_,i)=>n===1?0:-span/2+i*span/(n-1));}
+function normalized(v){const r=Math.hypot(...v)||1;return v.map(x=>x/r);}
+function sampleHeight(c,z,x,y){
+ const fx=c.sx===1?0:clamp((x/c.sw+.5)*(c.sx-1),0,c.sx-1);
+ const fy=c.sy===1?0:clamp((y/c.sd+.5)*(c.sy-1),0,c.sy-1);
+ const i=Math.min(c.sx-1,Math.floor(fx)),j=Math.min(c.sy-1,Math.floor(fy));
+ const i1=Math.min(c.sx-1,i+1),j1=Math.min(c.sy-1,j+1),u=fx-i,v=fy-j;
+ return (1-u)*(1-v)*z[j*c.sx+i]+u*(1-v)*z[j*c.sx+i1]+(1-u)*v*z[j1*c.sx+i]+u*v*z[j1*c.sx+i1];
+}
+function normalAt(c,z,x,y){
+ if(!c.normals)return [0,0,1];
+ const ex=c.sw/Math.max(1,c.sx-1)/40,ey=c.sd/Math.max(1,c.sy-1)/40;
+ const x0=Math.max(-c.sw/2,x-ex),x1=Math.min(c.sw/2,x+ex);
+ const y0=Math.max(-c.sd/2,y-ey),y1=Math.min(c.sd/2,y+ey);
+ const dx=c.sx>1?(sampleHeight(c,z,x1,y)-sampleHeight(c,z,x0,y))/(x1-x0):0;
+ const dy=c.sy>1?(sampleHeight(c,z,x,y1)-sampleHeight(c,z,x,y0))/(y1-y0):0;
+ return normalized([-dx,-dy,1]);
+}
+function geometry(c,z){
+ const lights=[];for(const y of axis(c.ny,c.ld))for(const x of axis(c.nx,c.lw))lights.push([x+c.ox,y+c.oy,c.h]);
+ const sensors=[];for(const y of axis(c.sy,c.sd))for(const x of axis(c.sx,c.sw)){
+  const k=sensors.length;sensors.push({pos:[x,y,z[k]],normal:normalAt(c,z,x,y),gridIndex:k});
+ }
+ return {lights,sensors};
+}
+function coefficient(light,sensor,c){
+ const dx=light[0]-sensor.pos[0],dy=light[1]-sensor.pos[1],dz=light[2]-sensor.pos[2];
+ const r2=dx*dx+dy*dy+dz*dz;if(r2<1e-12||dz<=0)return 0;
+ const r=Math.sqrt(r2),cs=dz/r;
+ const ci=Math.max(0,(sensor.normal[0]*dx+sensor.normal[1]*dy+sensor.normal[2]*dz)/r);
+ const m=-Math.log(2)/Math.log(Math.cos(c.angle*Math.PI/180));
+ return c.flux*(m+1)/(2*Math.PI)*Math.pow(cs,m)*ci/r2;
+}
+function matrix(lights,sensors,c){
+ const a=new Float64Array(lights.length*sensors.length);
+ for(let j=0;j<sensors.length;j++)for(let i=0;i<lights.length;i++)a[j*lights.length+i]=coefficient(lights[i],sensors[j],c);
+ return a;
+}
+function multiply(A,p){const n=p.length,m=A.length/n,e=new Float64Array(m);for(let j=0;j<m;j++){let s=0;for(let i=0;i<n;i++)s+=A[j*n+i]*p[i];e[j]=s;}return e;}
+function stats(e,active){
+ const a=Array.from(e).filter((v,i)=>!active||active[i]);if(!a.length)return {count:0,mean:0,min:0,max:0,cv:0,uniformity:0};
+ const mean=a.reduce((s,v)=>s+v,0)/a.length,min=Math.min(...a),max=Math.max(...a);
+ const sd=Math.sqrt(a.reduce((s,v)=>s+(v-mean)**2,0)/a.length);
+ return {count:a.length,mean,min,max,cv:mean>1e-12?sd/mean:0,uniformity:max>1e-12?min/max:0};
+}
+function denseSamples(c,z,active){
+ const out=[],sx=c.sx===1?1:2*c.sx-1,sy=c.sy===1?1:2*c.sy-1;
+ for(const y of axis(sy,c.sd))for(const x of axis(sx,c.sw)){
+  const gx=c.sx===1?0:(x/c.sw+.5)*(c.sx-1),gy=c.sy===1?0:(y/c.sd+.5)*(c.sy-1);
+  const i=clamp(Math.floor(gx+1e-9),0,c.sx-1),j=clamp(Math.floor(gy+1e-9),0,c.sy-1);
+  const i1=clamp(Math.ceil(gx-1e-9),0,c.sx-1),j1=clamp(Math.ceil(gy-1e-9),0,c.sy-1);
+  // Only validate cells fully inside the selected region. Do not interpolate across mask boundaries.
+  if(![active[j*c.sx+i],active[j*c.sx+i1],active[j1*c.sx+i],active[j1*c.sx+i1]].every(Boolean))continue;
+  out.push({pos:[x,y,sampleHeight(c,z,x,y)],normal:normalAt(c,z,x,y)});
+ }
+ return out;
+}
+/* Convex quadratic minimization:
+   min 1/(2M) ||A p / target - 1||², 0<=p<=upper,
+   subject to mean(Ap)=target. Fixed geometry, fixed active sensor set.
+   Accelerated projected gradients with monotonic restart. The Euclidean
+   projection onto box intersected with a weighted hyperplane is computed
+   by a scalar bisection. Everything needed by a Web Worker lives here. */
+function solve(data,progress){
+ const {A,N,M,target,upper}=data,notify=progress||(()=>{}),maxIter=data.maxIter||6000,tol=data.tol||1e-8;
+ if(!(target>1e-10)||M<1||N<1)throw new Error('Нужны активные датчики и положительный средний уровень света.');
+ const G=new Float64Array(N*N),c=new Float64Array(N),w=new Float64Array(N);
+ const B=new Float64Array(A.length);for(let k=0;k<A.length;k++)B[k]=A[k]/target;
+ for(let j=0;j<M;j++){
+  const off=j*N;for(let i=0;i<N;i++){
+   const bi=B[off+i];c[i]+=bi/M;w[i]+=A[off+i]/M;
+   for(let k=i;k<N;k++)G[i*N+k]+=bi*B[off+k]/M;
+  }
+ }
+ let L=0;for(let i=0;i<N;i++){let s=0;for(let k=0;k<N;k++){if(k<i)G[i*N+k]=G[k*N+i];s+=G[i*N+k];}L=Math.max(L,s);}
+ const maxMean=w.reduce((s,v,i)=>s+v*upper[i],0);
+ if(target>maxMean+Math.max(1e-10,maxMean*1e-9))throw new Error('Заданный средний уровень недостижим: не хватает мощности.');
+ if(!(L>0))throw new Error('Датчики не получают свет в этой геометрии.');
+ const scale=Math.max(...w),a=Float64Array.from(w,v=>v/scale),b=target/scale;
+ function project(v){
+  const x=new Float64Array(N);if(target>=maxMean*(1-1e-12)){for(let i=0;i<N;i++)x[i]=a[i]>1e-15?upper[i]:Math.max(0,Math.min(upper[i],v[i]));return x;}
+  let lo=Infinity,hi=-Infinity;
+  for(let i=0;i<N;i++)if(a[i]>1e-15&&upper[i]>0){lo=Math.min(lo,(v[i]-upper[i])/a[i]);hi=Math.max(hi,v[i]/a[i]);}
+  for(let iter=0;iter<58;iter++){
+   const lambda=(lo+hi)/2;let sum=0;
+   for(let i=0;i<N;i++)sum+=a[i]*Math.max(0,Math.min(upper[i],v[i]-lambda*a[i]));
+   if(sum>b)lo=lambda;else hi=lambda;
+  }
+  const lambda=(lo+hi)/2;for(let i=0;i<N;i++)x[i]=Math.max(0,Math.min(upper[i],v[i]-lambda*a[i]));return x;
+ }
+ function grad(x){const out=new Float64Array(N);for(let i=0;i<N;i++){let s=-c[i];for(let k=0;k<N;k++)s+=G[i*N+k]*x[k];out[i]=s;}return out;}
+ function objective(x){let s=.5;for(let i=0;i<N;i++){let g=0;for(let k=0;k<N;k++)g+=G[i*N+k]*x[k];s+=.5*x[i]*g-c[i]*x[i];}return Math.max(0,s);}
+ function step(y){const g=grad(y);return project(Float64Array.from(y,(v,i)=>v-g[i]/L));}
+ let x=project(data.initial),y=x.slice(),q=1,last=objective(x),iterations=0,converged=false,pg=Infinity;
+ for(let it=1;it<=maxIter;it++){
+  let next=step(y),f=objective(next);
+  if(f>last+1e-13){y=x.slice();q=1;next=step(y);f=objective(next);}
+  const q1=(1+Math.sqrt(1+4*q*q))/2;
+  y=Float64Array.from(next,(v,i)=>v+(q-1)/q1*(v-x[i]));x=next;q=q1;last=f;iterations=it;
+  if(it%25===0||it===maxIter){
+   const check=step(x);pg=0;for(let i=0;i<N;i++)pg=Math.max(pg,Math.abs(check[i]-x[i]));
+   if(it%200===0)notify({iterations:it,objective:last,projectedStep:pg});
+   if(pg<tol){converged=true;break;}
+  }
+ }
+ let mean=0;for(let i=0;i<N;i++)mean+=w[i]*x[i];
+ return {powers:Array.from(x),iterations,converged,projectedStep:pg,objective:last,mean,target,maxMean};
+}
+const api={clamp,axis,normalized,sampleHeight,normalAt,geometry,coefficient,matrix,multiply,stats,denseSamples,solve};
+root.LightMath=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
+})(typeof globalThis!=='undefined'?globalThis:this);
+</script><script>(function(){
+'use strict';
+const M=LightMath,$=id=>document.getElementById(id),fmt=(v,d=2)=>Number(v).toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});
+const DEFAULT={nx:6,ny:4,lw:.60,ld:.40,sx:11,sy:7,sw:.60,sd:.30,h:.25,angle:60,flux:.10,ox:0,oy:0,normals:true};
+const LIMITS={nx:[1,10],ny:[1,10],lw:[.05,1.2],ld:[.05,1.2],sx:[1,21],sy:[1,21],sw:[.05,1.2],sd:[.05,1.2],h:[.05,1],angle:[10,85],flux:[.001,1],ox:[-.6,.6],oy:[-.6,.6]};
+const CENTIMETERS=new Set(['lw','ld','sw','sd','h','ox','oy']);
+let c={...DEFAULT},z=[],p=[],enabled=[],active=[],geo,A,E,denseA,denseGeo,currentStats,denseStats;
+let selectedLED=0,selectedSensor=0,reference=1,previous=null,worker=null,version=0,toastTimer,renderQueued=false,busy=false;
+let mapBounds=null,sceneNodes=[],lastSolver=null;
+const camera={yaw:-.66,pitch:.55,zoom:1};
+function toast(text){$('toast').textContent=text;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',4200);}
+function status(text,cls=''){$('solverStatus').textContent=text;$('solverStatus').className='solver-status '+cls;}
+function abortSolve(){version++;if(worker){worker.terminate();worker=null;}busy=false;document.body.classList.remove('busy');$('optimizeBtn').disabled=false;$('optimizeBtn').textContent='Выровнять свет';}
+function invalidate(message){abortSolve();previous=null;lastSolver=null;$('comparison').hidden=true;$('undoBtn').disabled=true;if(message)status(message);}
+function configToUI(){for(const k of Object.keys(LIMITS))$(k).value=+((CENTIMETERS.has(k)?c[k]*100:k==='flux'?c[k]*1000:c[k]).toFixed(5));$('hRange').value=c.h*100;$('normals').checked=c.normals;updateHeightLimits();}
+function readConfig(){const out={...c};for(const [k,lim] of Object.entries(LIMITS)){let value=Number($(k).value);if(!Number.isFinite(value))value=out[k];else if(CENTIMETERS.has(k))value/=100;else if(k==='flux')value/=1000;value=M.clamp(value,...lim);out[k]=['nx','ny','sx','sy'].includes(k)?Math.round(value):value;}out.normals=$('normals').checked;return out;}
+function updateHeightLimits(){const cap=Math.round((c.h-.02)*1000)/10;for(const id of ['sensorZ','sensorZNum','amplitude'])$(id).max=cap;$('amplitude').value=Math.min(Number($('amplitude').value),cap);$('amplitudeOut').value=fmt(Number($('amplitude').value),1);$('amplitude').disabled=['plane','custom'].includes($('surface').value);}
+function reset(){invalidate();c={...DEFAULT};p=Array(c.nx*c.ny).fill(.5);enabled=p.map(()=>true);z=Array(c.sx*c.sy).fill(0);active=z.map(()=>true);selectedLED=0;selectedSensor=0;$('surface').value='plane';$('amplitude').value=10;$('targetMode').value='keep';$('targetFraction').value=50;$('targetCustom').hidden=true;$('mapMode').value='light';camera.yaw=-.66;camera.pitch=.55;camera.zoom=1;configToUI();rebuild(true);status('Исходный пример: 24 диода на 50%. Нажмите «Выровнять свет» или сначала измените мощности.');}
+function applyPreset(name,doRebuild=true){
+ const amp=Math.min(Number($('amplitude').value)/100,c.h-.02),xs=M.axis(c.sx,c.sw),ys=M.axis(c.sy,c.sd);z=[];active=[];
+ for(const y of ys)for(const x of xs){let height=0,on=true;const u=2*x/c.sw,v=2*y/c.sd;
+  if(name==='tilt')height=amp*(u+1)/2;
+  if(name==='dome')height=amp*Math.max(0,1-u*u-v*v)**1.3;
+  if(name==='ridge')height=amp*Math.exp(-Math.pow(v/.48,2));
+  if(name==='body'){
+   const ell=[[-.70,0,.22,.31,.80],[-.08,0,.43,.38,1],[-.03,-.57,.40,.13,.36],[-.03,.57,.40,.13,.36],[.53,-.20,.40,.17,.47],[.53,.20,.40,.17,.47]];
+   on=false;for(const [ex,ey,rx,ry,ratio] of ell){const q=((u-ex)/rx)**2+((v-ey)/ry)**2;if(q<=1){on=true;height=Math.max(height,amp*ratio*Math.sqrt(Math.max(0,1-q)));}}
+  }
+  z.push(M.clamp(height,-.2,c.h-.02));active.push(on);
+ }
+ if(!active.some(Boolean)){active=active.map(()=>true);toast('Сетка слишком редкая для силуэта. Увеличьте число датчиков; пока включены все точки.');}
+ $('surface').value=name;updateHeightLimits();if(doRebuild){invalidate('Форма изменена. Теперь можно подобрать мощности для новой геометрии.');rebuild(true);}
+}
+function configChanged(){
+ const old=c,next=readConfig(),resizeL=next.nx!==old.nx||next.ny!==old.ny,resizeS=next.sx!==old.sx||next.sy!==old.sy;
+ c=next;invalidate('Геометрия изменена. Предыдущее сравнение сброшено.');
+ if(resizeL){p=Array(c.nx*c.ny).fill(.5);enabled=p.map(()=>true);selectedLED=0;toast('Новая LED-матрица: все диоды установлены на 50%.');}
+ if(resizeS){selectedSensor=0;const preset=$('surface').value==='custom'?'plane':$('surface').value;applyPreset(preset,false);}
+ z=z.map(v=>M.clamp(v,-.2,c.h-.02));configToUI();rebuild(true);
+}
+function rebuild(resetReference){
+ geo=M.geometry(c,z);A=M.matrix(geo.lights,geo.sensors,c);denseGeo=M.denseSamples(c,z,active);denseA=M.matrix(geo.lights,denseGeo,c);
+ if(resetReference){const full=M.multiply(A,enabled.map(Number)),s=M.stats(full,active);reference=Math.max(1e-8,s.mean*.5);}
+ recompute();
+}
+function recompute(){
+ E=M.multiply(A,p);currentStats=M.stats(E,active);denseStats=M.stats(M.multiply(denseA,p));
+ updateReadouts();updateLEDGrid();updateEditors();queueDraw();
+}
+function maxMean(){return M.stats(M.multiply(A,enabled.map(Number)),active).mean;}
+function targetValue(){return $('targetMode').value==='keep'?currentStats.mean:maxMean()*Number($('targetFraction').value)/100;}
+function updateReadouts(){
+ const s=currentStats;$('uniform').textContent=s.max>1e-10?fmt(s.uniformity*100,1)+'%':'—';$('cv').textContent=s.mean>1e-10?fmt(s.cv*100,1)+'%':'—';$('mean').textContent=fmt(s.mean,3);$('minmax').textContent=fmt(s.min,2)+' / '+fmt(s.max,2);$('meanHint').textContent=s.count+' активных из '+z.length+' датчиков';
+ $('sceneBadge').textContent=p.length+' LED · '+s.count+' / '+z.length+' датчиков';$('targetReadout').textContent=fmt(targetValue(),3)+' Вт/м²';
+ $('targetFractionOut').value=$('targetFraction').value+'%';$('totalPowerNote').textContent='Суммарная оптическая мощность: '+fmt(p.reduce((s,v)=>s+v,0)*c.flux,3)+' Вт. Электрическое потребление не рассчитывается.';
+ const gaps=z.filter((v,i)=>active[i]).map(v=>(c.h-v)*100);$('gapInfo').textContent=gaps.length?'Вертикальный зазор: '+fmt(Math.min(...gaps),1)+'–'+fmt(Math.max(...gaps),1)+' см':'Нет активных датчиков';
+ $('colorNote').textContent=$('mapMode').value==='light'?'Цвет: 1× = '+fmt(reference,3)+' Вт/м². Шкала фиксирована при ручной настройке. Не медицинская оценка.':'Цвет и числа показывают высоту датчика в см, а не яркость света.';
+ $('denseCount').textContent=denseStats.count+' расчётных точек';$('denseUniform').textContent=denseStats.max>1e-10?fmt(denseStats.uniformity*100,1)+'%':'—';$('denseCV').textContent=denseStats.mean>1e-10?'Разброс CV: '+fmt(denseStats.cv*100,1)+'%':'';
+}
+function updateLEDGrid(){
+ const grid=$('ledGrid');if(grid.children.length!==p.length){grid.replaceChildren();p.forEach((_,i)=>{const b=document.createElement('button');b.className='led-cell';b.innerHTML='<span class="led-id"></span><b></b>';b.addEventListener('click',()=>{selectedLED=i;updateLEDGrid();updateEditors();queueDraw();});grid.append(b);});}
+ grid.style.gridTemplateColumns='repeat('+c.nx+',minmax(0,1fr))';
+ Array.from(grid.children).forEach((b,i)=>{b.className='led-cell'+(i===selectedLED?' selected':'')+(!enabled[i]?' off':'');b.style.background='hsl(215 57% '+(14+p[i]*36)+'%)';b.children[0].textContent=i+1;b.children[1].textContent=enabled[i]?Math.round(p[i]*100)+'%':'×';b.title='Диод '+(i+1)+': '+fmt(p[i]*100,1)+'%';b.setAttribute('aria-label',b.title);});
+}
+function updateEditors(){
+ selectedLED=Math.min(selectedLED,p.length-1);selectedSensor=Math.min(selectedSensor,z.length-1);
+ $('ledSelected').textContent='Диод '+(selectedLED+1)+' · ряд '+(Math.floor(selectedLED/c.nx)+1)+', столбец '+(selectedLED%c.nx+1);$('ledEnabled').checked=enabled[selectedLED];$('ledPower').value=p[selectedLED]*100;$('ledPowerNum').value=+(p[selectedLED]*100).toFixed(2);$('ledPower').disabled=!enabled[selectedLED];$('ledPowerNum').disabled=!enabled[selectedLED];
+ $('sensorSelected').textContent='Датчик '+(selectedSensor+1);$('sensorActive').checked=active[selectedSensor];$('sensorZ').value=z[selectedSensor]*100;$('sensorZNum').value=+(z[selectedSensor]*100).toFixed(2);
+ const pos=geo.sensors[selectedSensor].pos,n=geo.sensors[selectedSensor].normal;
+ $('sensorDetail').textContent='X '+fmt(pos[0]*100,1)+' · Y '+fmt(pos[1]*100,1)+' см. Свет: '+fmt(E[selectedSensor],3)+' Вт/м². Зазор: '+fmt((c.h-pos[2])*100,1)+' см. Наклон: '+fmt(Math.acos(M.clamp(n[2],-1,1))*180/Math.PI,1)+'°.';
+}
+function changePower(value){invalidate('Ручная настройка. Алгоритм сможет сохранить полученный средний уровень.');p[selectedLED]=enabled[selectedLED]?M.clamp(value/100,0,1):0;recompute();}
+function allPowers(value){invalidate('Мощности изменены вручную.');p=p.map((_,i)=>enabled[i]?value:0);recompute();}
+function changeZ(value){invalidate('Высота датчика изменена.');z[selectedSensor]=M.clamp(value/100,-.2,c.h-.02);$('surface').value='custom';updateHeightLimits();rebuild(true);}
+function optimize(){
+ if(busy)return Promise.resolve(null);
+ const t=targetValue(),max=maxMean();
+ if(currentStats.count<1){status('Сначала включите хотя бы один датчик.','warning');return Promise.resolve(null);}
+ if(!(t>1e-9)){status('Включите диоды: нельзя выравнивать поле с нулевым средним.','warning');return Promise.resolve(null);}
+ if(t>=max*(1-1e-10)){
+  status('Для выравнивания нет запаса: достигнут максимум среднего. Выберите «Задать долю от максимума», например 60%, или сначала уменьшите мощности.','warning');return Promise.resolve(null);
+ }
+ const token=++version;busy=true;document.body.classList.add('busy');$('optimizeBtn').disabled=true;$('optimizeBtn').textContent='Подбираю мощности…';status('Фиксирую среднее '+fmt(t,3)+' Вт/м². Подбираю только мощности, не геометрию.');
+ previous={powers:p.slice(),E:Array.from(E),stats:{...currentStats},target:t};reference=t;
+ const rows=[];for(let j=0;j<z.length;j++)if(active[j])for(let i=0;i<p.length;i++)rows.push(A[j*p.length+i]);
+ const data={A:Float64Array.from(rows),N:p.length,M:currentStats.count,target:t,upper:enabled.map(Number),initial:p.slice(),maxIter:6000,tol:1e-8};
+ return new Promise(resolve=>{
+  function done(result){
+   if(token!==version){resolve(null);return;}if(worker){worker.terminate();worker=null;}busy=false;document.body.classList.remove('busy');$('optimizeBtn').disabled=false;$('optimizeBtn').textContent='Выровнять свет';lastSolver=result;p=result.powers;recompute();
+   $('undoBtn').disabled=false;$('comparison').hidden=false;$('compareCV').textContent=fmt(previous.stats.cv*100,1)+' → '+fmt(currentStats.cv*100,1)+'%';$('compareU').textContent=fmt(previous.stats.uniformity*100,1)+' → '+fmt(currentStats.uniformity*100,1)+'%';$('compareMean').textContent=fmt(previous.stats.mean,3)+' → '+fmt(currentStats.mean,3);$('comparePower').textContent=fmt(previous.powers.reduce((s,v)=>s+v,0)*c.flux,3)+' → '+fmt(p.reduce((s,v)=>s+v,0)*c.flux,3);
+   const diff=Math.abs(currentStats.mean-t)/t*100;
+   const prefix=result.converged?'Расчёт сошёлся. ':'Достигнут лимит итераций; показано лучшее найденное приближение. ';
+   status(prefix+result.iterations+' итераций. Отклонение среднего от цели: '+fmt(diff,5)+'%. '+(currentStats.cv>.1?'Остаточный разброс заметен: попробуйте другую геометрию или меньший целевой уровень.':'Сравните результат с контрольной сеткой ниже.'),result.converged?'success':'warning');
+   resolve(result);
+  }
+  function fail(error){if(token!==version){resolve(null);return;}abortSolve();status('Расчёт не выполнен: '+error.message,'warning');resolve(null);}
+  try{
+   const source='self.onmessage=function(e){try{const result=('+M.solve.toString()+')(e.data,function(p){self.postMessage({type:"progress",data:p})});self.postMessage({type:"result",data:result});}catch(err){self.postMessage({type:"error",message:err.message})}}';
+   const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worker=new Worker(url);URL.revokeObjectURL(url);
+   worker.onmessage=e=>{if(token!==version)return;const msg=e.data;if(msg.type==='result')done(msg.data);else if(msg.type==='error')fail(new Error(msg.message));else status('Подбор мощностей: '+msg.data.iterations+' итераций. Средний уровень зафиксирован.');};worker.onerror=()=>fail(new Error('Ошибка фонового вычисления браузера.'));worker.postMessage(data);
+  }catch(_){setTimeout(()=>{try{done(M.solve(data));}catch(err){fail(err);}},30);}
+ });
+}
+const stops=[[0,35,58,102],[.5,40,141,155],[1,188,231,210],[1.5,243,183,117],[2,212,86,72]];
+function lightColor(value){const v=M.clamp(value/Math.max(reference,1e-10),0,2);let k=0;while(k<stops.length-2&&v>stops[k+1][0])k++;const a=stops[k],b=stops[k+1],t=(v-a[0])/(b[0]-a[0]);return 'rgb('+[1,2,3].map(i=>Math.round(a[i]+t*(b[i]-a[i]))).join(',')+')';}
+function heightColor(value){const max=Math.max(.01,...z),min=Math.min(0,...z),t=M.clamp((value-min)/(max-min),0,1);return 'hsl('+(216-45*t)+' '+(35+25*t)+'% '+(23+48*t)+'%)';}
+function prepare(canvas){const rect=canvas.getBoundingClientRect(),ratio=Math.min(2,window.devicePixelRatio||1),w=Math.max(1,rect.width),h=Math.max(1,rect.height);if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);}const ctx=canvas.getContext('2d');ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);return {ctx,w,h};}
+function queueDraw(){if(renderQueued)return;renderQueued=true;requestAnimationFrame(()=>{renderQueued=false;drawScene();drawMap();});}
+function drawMap(){
+ const {ctx,w,h}=prepare($('sensorMap')),left=24,top=22,right=7,bottom=10,cw=(w-left-right)/c.sx,ch=(h-top-bottom)/c.sy;mapBounds={left,top,cw,ch};
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='9px Segoe UI,Arial';ctx.fillStyle='#8fa4be';
+ [0,Math.floor((c.sx-1)/2),c.sx-1].filter((x,i,a)=>a.indexOf(x)===i).forEach(i=>ctx.fillText(fmt(geo.sensors[i].pos[0]*100,0)+' см',left+(i+.5)*cw,10));
+ ctx.save();ctx.translate(8,top+(h-top-bottom)/2);ctx.rotate(-Math.PI/2);ctx.fillText('Y · '+fmt(c.sd*100,0)+' см',0,0);ctx.restore();
+ const isHeight=$('mapMode').value==='height';
+ for(let j=0;j<c.sy;j++)for(let i=0;i<c.sx;i++){
+  const k=j*c.sx+i,x=left+i*cw,y=top+j*ch;ctx.fillStyle=active[k]?(isHeight?heightColor(z[k]):lightColor(E[k])):'#1a2636';ctx.fillRect(x+1,y+1,cw-2,ch-2);
+  if(cw>=24&&ch>=16){ctx.fillStyle=active[k]?(isHeight?(z[k]>.04?'#0c2032':'#dfefff'):(E[k]/reference>.65?'#0e2830':'#e4f2fc')):'#667d98';ctx.font=Math.min(12,Math.max(8,cw*.26))+'px Segoe UI,Arial';ctx.fillText(active[k]?fmt(isHeight?z[k]*100:E[k],isHeight?1:2):'×',x+cw/2,y+ch/2);}
+  if(k===selectedSensor){ctx.strokeStyle='#f6fafc';ctx.lineWidth=2;ctx.strokeRect(x+2,y+2,cw-4,ch-4);}
+ }
+}
+function drawScene(){
+ if(!geo)return;const {ctx,w,h}=prepare($('scene')),cy=Math.cos(camera.yaw),sy=Math.sin(camera.yaw),cp=Math.cos(camera.pitch),sp=Math.sin(camera.pitch);
+ const raw=pos=>{const xx=cy*pos[0]-sy*pos[1],yy=sy*pos[0]+cy*pos[1];return {x:xx,y:yy*sp-pos[2]*cp,depth:yy*cp+pos[2]*sp};};
+ const fitPoints=[...geo.lights,...geo.sensors.map(s=>s.pos),[-c.sw/2,-c.sd/2,0],[c.sw/2,c.sd/2,0]],rr=fitPoints.map(raw),minx=Math.min(...rr.map(r=>r.x)),maxx=Math.max(...rr.map(r=>r.x)),miny=Math.min(...rr.map(r=>r.y)),maxy=Math.max(...rr.map(r=>r.y));
+ const scale=Math.min((w-75)/Math.max(.15,maxx-minx+.03),(h-95)/Math.max(.12,maxy-miny+.02))*camera.zoom;
+ const proj=pos=>{const a=raw(pos);return {x:w/2+(a.x-(minx+maxx)/2)*scale,y:h*.51+(a.y-(miny+maxy)/2)*scale,depth:a.depth};};
+ function line(a,b,color,width=1,dash=[]){const x=proj(a),y=proj(b);ctx.beginPath();ctx.setLineDash(dash);ctx.moveTo(x.x,x.y);ctx.lineTo(y.x,y.y);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();ctx.setLineDash([]);}
+ function poly(pts,fill,stroke){const q=pts.map(proj);ctx.beginPath();q.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=.7;ctx.stroke();}}
+ const base=[[-c.sw/2,-c.sd/2,0],[c.sw/2,-c.sd/2,0],[c.sw/2,c.sd/2,0],[-c.sw/2,c.sd/2,0]];poly(base,'#0d172644','#435872');
+ const quads=[];for(let y=0;y<c.sy-1;y++)for(let x=0;x<c.sx-1;x++){const inds=[y*c.sx+x,y*c.sx+x+1,(y+1)*c.sx+x+1,(y+1)*c.sx+x],pts=inds.map(k=>geo.sensors[k].pos);quads.push({pts,depth:pts.reduce((s,p)=>s+raw(p).depth,0)/4,on:inds.every(k=>active[k]),value:inds.reduce((s,k)=>s+E[k],0)/4});}
+ quads.sort((a,b)=>a.depth-b.depth).forEach(q=>poly(q.pts,q.on?lightColor(q.value)+'':'#17223355',q.on?'#1d344d80':'#30415b66'));
+ if($('rays').checked&&enabled[selectedLED]){
+  const step=Math.max(1,Math.ceil(active.filter(Boolean).length/45));for(let j=0;j<z.length;j+=step)if(active[j])line(geo.lights[selectedLED],geo.sensors[j].pos,'#98d8fd1a');
+ }
+ const si=geo.sensors[selectedSensor],spj=proj(si.pos);line([si.pos[0],si.pos[1],c.h],si.pos,'#b0ccda66',1,[3,4]);
+ if(c.normals){const n=si.normal;line(si.pos,[si.pos[0]+n[0]*.05,si.pos[1]+n[1]*.05,si.pos[2]+n[2]*.05],'#fff0b3',2);}
+ const lx0=-c.lw/2+c.ox,lx1=c.lw/2+c.ox,ly0=-c.ld/2+c.oy,ly1=c.ld/2+c.oy;
+ poly([[lx0,ly0,c.h],[lx1,ly0,c.h],[lx1,ly1,c.h],[lx0,ly1,c.h]],'#4782ae08','#567598');
+ for(let i=0;i<c.ny;i++){const y=c.ny===1?c.oy:ly0+i*c.ld/(c.ny-1);line([lx0,y,c.h],[lx1,y,c.h],'#3b567780');}
+ for(let i=0;i<c.nx;i++){const x=c.nx===1?c.ox:lx0+i*c.lw/(c.nx-1);line([x,ly0,c.h],[x,ly1,c.h],'#3b567780');}
+ sceneNodes=[];
+ const nodes=[...geo.sensors.map((s,i)=>({type:'sensor',index:i,...proj(s.pos)})),...geo.lights.map((s,i)=>({type:'led',index:i,...proj(s)}))].sort((a,b)=>a.depth-b.depth);
+ for(const node of nodes){const isL=node.type==='led',i=node.index,sel=isL?i===selectedLED:i===selectedSensor,on=isL?enabled[i]:active[i],radius=isL?4.3:3;
+  if(sel){ctx.beginPath();ctx.arc(node.x,node.y,radius+4,0,Math.PI*2);ctx.strokeStyle=isL?'#81efd2':'#fff';ctx.lineWidth=1.5;ctx.stroke();}
+  ctx.beginPath();ctx.arc(node.x,node.y,radius,0,Math.PI*2);ctx.fillStyle=isL?(on?'hsl(202 93% '+(30+p[i]*55)+'%)':'#41506a'):(on?lightColor(E[i]):'#46516a');ctx.fill();ctx.strokeStyle=isL?'#c5e9ff88':'#0d172b';ctx.lineWidth=.8;ctx.stroke();
+  sceneNodes.push(node);
+ }
+ const label=(pos,text,color='#9eb5d1')=>{const v=proj(pos);ctx.font='10px Segoe UI,Arial';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(text,v.x+7,v.y-9);};
+ label([lx0,ly0,c.h],'LED-матрица');label([-c.sw/2,-c.sd/2,Math.min(0,...z)],'Датчики');
+ const origin=[-c.sw/2,-c.sd/2,0];line(origin,[origin[0]+Math.min(.12,c.sw*.25),origin[1],0],'#9bbdd5',1.5);label([origin[0]+Math.min(.12,c.sw*.25),origin[1],0],'X');
+ ctx.font='10px Segoe UI,Arial';ctx.textAlign='right';ctx.fillStyle='#9cb0c9';ctx.fillText('H = '+fmt(c.h*100,1)+' см',w-14,22);
+}
+function bindScene(){
+ const canvas=$('scene');let drag=null;
+ canvas.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={x:e.clientX,y:e.clientY,yaw:camera.yaw,pitch:camera.pitch,moved:false};canvas.setPointerCapture(e.pointerId);});
+ canvas.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;if(drag.moved){camera.yaw=drag.yaw+dx*.008;camera.pitch=M.clamp(drag.pitch+dy*.007,.05,1.53);queueDraw();}});
+ canvas.addEventListener('pointerup',e=>{if(!drag)return;if(!drag.moved){const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;const found=sceneNodes.filter(n=>Math.hypot(x-n.x,y-n.y)<14).sort((a,b)=>Math.hypot(x-a.x,y-a.y)-Math.hypot(x-b.x,y-b.y))[0];if(found){if(found.type==='led')selectedLED=found.index;else selectedSensor=found.index;updateEditors();updateLEDGrid();queueDraw();}}drag=null;});
+ canvas.addEventListener('pointercancel',()=>{drag=null;});canvas.addEventListener('wheel',e=>{e.preventDefault();camera.zoom=M.clamp(camera.zoom*Math.exp(-e.deltaY*.001),.5,2.5);queueDraw();},{passive:false});
+ $('sensorMap').addEventListener('click',e=>{if(!mapBounds)return;const r=e.currentTarget.getBoundingClientRect(),b=mapBounds,i=Math.floor((e.clientX-r.left-b.left)/b.cw),j=Math.floor((e.clientY-r.top-b.top)/b.ch);if(i>=0&&i<c.sx&&j>=0&&j<c.sy){selectedSensor=j*c.sx+i;updateEditors();queueDraw();}});
+}
+function download(name,body,type){const url=URL.createObjectURL(new Blob([body],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+function save(){download('light-field-scenario.json',JSON.stringify({schema:'light-field-lab/1',config:c,heights:z,powers:p,enabled,active,reference,surface:$('surface').value,amplitude:Number($('amplitude').value),targetMode:$('targetMode').value,targetFraction:Number($('targetFraction').value)},null,2),'application/json');toast('Сценарий сохранён в JSON.');}
+function loadData(data){
+ if(data.schema!=='light-field-lab/1')throw new Error('Это не файл сценария «Карты света».');
+ const next={...DEFAULT};for(const [k,lim] of Object.entries(LIMITS)){const v=Number(data.config?.[k]);if(!Number.isFinite(v)||v<lim[0]||v>lim[1])throw new Error('Некорректный параметр '+k);next[k]=['nx','ny','sx','sy'].includes(k)?Math.round(v):v;}next.normals=Boolean(data.config.normals);
+ const N=next.nx*next.ny,Q=next.sx*next.sy;for(const [name,len] of [['powers',N],['enabled',N],['heights',Q],['active',Q]])if(!Array.isArray(data[name])||data[name].length!==len)throw new Error('Неверный размер массива '+name);
+ if(!data.powers.every(Number.isFinite)||!data.heights.every(Number.isFinite))throw new Error('В сценарии недопустимые числа.');
+ invalidate('Загружен сохранённый сценарий.');c=next;enabled=data.enabled.map(Boolean);active=data.active.map(Boolean);p=data.powers.map((v,i)=>enabled[i]?M.clamp(v,0,1):0);z=data.heights.map(v=>M.clamp(v,-.2,c.h-.02));selectedLED=selectedSensor=0;
+ $('surface').value=['plane','tilt','dome','ridge','body','custom'].includes(data.surface)?data.surface:'custom';$('amplitude').value=M.clamp(Number(data.amplitude)||10,0,(c.h-.02)*100);$('targetMode').value=data.targetMode==='custom'?'custom':'keep';$('targetFraction').value=M.clamp(Number(data.targetFraction)||50,5,95);$('targetCustom').hidden=$('targetMode').value!=='custom';configToUI();rebuild(true);if(Number.isFinite(data.reference)&&data.reference>0){reference=data.reference;recompute();}toast('Сценарий загружен.');
+}
+function csv(){
+ const rows=[['type','id','x_cm','y_cm','z_cm','normal_x','normal_y','normal_z','active','power_percent','optical_power_mW','irradiance_W_m2','before_W_m2','reference_W_m2']];
+ geo.lights.forEach((v,i)=>rows.push(['LED',i+1,...v.map(x=>x*100),0,0,-1,+enabled[i],p[i]*100,p[i]*c.flux*1000,'','',reference]));
+ geo.sensors.forEach((s,i)=>rows.push(['sensor',i+1,...s.pos.map(x=>x*100),...s.normal,+active[i],'','',E[i],previous?previous.E[i]:'',reference]));
+ const str='\uFEFF'+rows.map(row=>row.map(v=>typeof v==='number'?Number(v.toPrecision(9)).toString().replace('.',','):v).join(';')).join('\r\n');download('light-field-measurements.csv',str,'text/csv;charset=utf-8');toast('CSV содержит диоды, датчики и расчётные значения.');
+}
+for(const id of Object.keys(LIMITS))$(id).addEventListener('change',configChanged);
+$('hRange').addEventListener('input',()=>{$('h').value=$('hRange').value;configChanged();});
+$('normals').addEventListener('change',configChanged);
+$('surface').addEventListener('change',()=>{if($('surface').value==='custom'){updateHeightLimits();return;}applyPreset($('surface').value);});
+$('amplitude').addEventListener('input',()=>{if($('surface').value!=='custom')applyPreset($('surface').value);});
+$('activateAllBtn').addEventListener('click',()=>{invalidate('Все датчики включены.');active=active.map(()=>true);rebuild(true);});
+$('ledPower').addEventListener('input',()=>changePower(Number($('ledPower').value)));$('ledPowerNum').addEventListener('change',()=>changePower(Number($('ledPowerNum').value)));
+$('ledEnabled').addEventListener('change',()=>{invalidate('Изменено состояние диода.');enabled[selectedLED]=$('ledEnabled').checked;p[selectedLED]=enabled[selectedLED]?.5:0;recompute();});
+$('sensorZ').addEventListener('input',()=>changeZ(Number($('sensorZ').value)));$('sensorZNum').addEventListener('change',()=>changeZ(Number($('sensorZNum').value)));
+$('sensorActive').addEventListener('change',()=>{invalidate('Изменена область оптимизации.');active[selectedSensor]=$('sensorActive').checked;rebuild(true);});
+$('allHalf').addEventListener('click',()=>allPowers(.5));$('allFull').addEventListener('click',()=>allPowers(1));$('randomBtn').addEventListener('click',()=>{invalidate('Случайные мощности. Попробуйте выровнять вручную или нажмите кнопку.');p=p.map((_,i)=>enabled[i]?.1+.8*Math.random():0);recompute();});
+$('targetMode').addEventListener('change',()=>{invalidate('Изменена цель оптимизации.');$('targetCustom').hidden=$('targetMode').value!=='custom';if($('targetMode').value==='custom')reference=Math.max(1e-8,targetValue());updateReadouts();queueDraw();});
+$('targetFraction').addEventListener('input',()=>{invalidate('Изменён целевой средний уровень.');reference=Math.max(1e-8,targetValue());updateReadouts();queueDraw();});
+$('optimizeBtn').addEventListener('click',optimize);
+$('undoBtn').addEventListener('click',()=>{if(!previous)return;const old=previous.powers.slice();invalidate('Восстановлены мощности до последнего выравнивания.');p=old;recompute();});
+$('demoBtn').addEventListener('click',()=>{reset();toast('Восстановлен исходный пример.');});
+$('mapMode').addEventListener('change',()=>{updateReadouts();queueDraw();});$('rays').addEventListener('change',queueDraw);
+$('viewIso').addEventListener('click',()=>{camera.yaw=-.66;camera.pitch=.55;camera.zoom=1;queueDraw();});$('viewTop').addEventListener('click',()=>{camera.yaw=0;camera.pitch=1.52;camera.zoom=1;queueDraw();});$('viewSide').addEventListener('click',()=>{camera.yaw=0;camera.pitch=.05;camera.zoom=1;queueDraw();});
+$('saveBtn').addEventListener('click',save);$('loadBtn').addEventListener('click',()=>$('fileInput').click());$('csvBtn').addEventListener('click',csv);
+$('fileInput').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>2000000)throw new Error('Слишком большой файл сценария.');loadData(JSON.parse(await file.text()));}catch(err){toast('Не удалось открыть: '+err.message);}e.target.value='';});
+$('toggleGeometry').addEventListener('click',()=>{const opened=document.body.classList.toggle('geometry-open');$('toggleGeometry').setAttribute('aria-expanded',String(opened));$('toggleGeometry').textContent=opened?'Скрыть размеры и геометрию ▴':'Размеры матриц, расстояние и форма ▾';});
+bindScene();new ResizeObserver(queueDraw).observe($('scene'));new ResizeObserver(queueDraw).observe($('sensorMap'));
+reset();
+// Inspection API for reproducible tests; not needed for normal use.
+window.LightLab={getState:()=>({config:{...c},heights:z.slice(),powers:p.slice(),enabled:enabled.slice(),active:active.slice(),A:Array.from(A),E:Array.from(E),stats:{...currentStats},denseStats:{...denseStats},reference,solver:lastSolver,previous:previous?{stats:previous.stats,powers:previous.powers}:null}),optimize,loadData,reset,applyPreset:name=>{$('surface').value=name;applyPreset(name);}};
+})();
+</script></body></html>
